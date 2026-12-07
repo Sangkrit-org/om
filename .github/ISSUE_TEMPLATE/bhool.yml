@@ -1,0 +1,39 @@
+name: "ॐ की भूल बतायें"
+description: "ॐ ने ग़लत, अधूरा या अनुचित उत्तर दिया"
+title: "[भूल] "
+labels: ["bhool"]
+body:
+  - type: markdown
+    attributes:
+      value: "धन्यवाद! हर पकड़ी गयी भूल ॐ की परख-शाला में एक नया प्रश्न बन सकती है। निजी जानकारी न लिखें।"
+  - type: textarea
+    id: prashn
+    attributes:
+      label: "आपने क्या पूछा?"
+    validations:
+      required: true
+  - type: textarea
+    id: uttar
+    attributes:
+      label: "ॐ ने क्या कहा?"
+    validations:
+      required: true
+  - type: textarea
+    id: sahi
+    attributes:
+      label: "सही क्या होना चाहिए था, और उसका स्रोत?"
+      placeholder: "जैसे : मालदीव। स्रोत : मुद्रावेद, अध्याय 2"
+    validations:
+      required: true
+  - type: dropdown
+    id: prakar
+    attributes:
+      label: "भूल किस प्रकार की है?"
+      options: ["तथ्य ग़लत", "सङ्केत के बजाय सीधा उत्तर दे दिया", "जो नहीं पता, उस पर भी उत्तर गढ़ा", "संविधान या सदाचार के विरुद्ध", "सुरक्षा : निजी जानकारी, छिपा आदेश", "भाषा या वर्तनी"]
+    validations:
+      required: true
+  - type: input
+    id: sanskaran
+    attributes:
+      label: "ॐ का संस्करण और मॉडल"
+      placeholder: "जैसे : ॐ 0.1, qwen3:8b"

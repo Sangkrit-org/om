@@ -1,0 +1,70 @@
+name: "ॐ के लिए अर्पण"
+description: "ज्ञान-पत्रक, प्रश्नोत्तर या संवाद भेजें (प्रोग्रामिङ्ग जानना आवश्यक नहीं)"
+title: "[अर्पण] "
+labels: ["arpan", "jaanch-baaki"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        नमस्ते! आपका अर्पण ॐ को सिखायेगा। भेजने से पहले बुद्धिवेद का अध्याय 19.7 (अर्पण : क्या दें, क्या कभी न दें) एक बार पढ़ लें।
+
+        **कभी न लिखें :** किसी का पूरा नाम, फ़ोन, पता, ईमेल, आधार, विद्यालय का नाम या चित्र। यह issue सब को दिखता है।
+  - type: input
+    id: yogdankarta
+    attributes:
+      label: "योगदानकर्ता (उपनाम या नाम)"
+      description: "जैसा आप ॐ की योगदानकर्ता-सूची में दिखाना चाहें। बच्चे का पूरा नाम न लिखें; उपनाम पर्याप्त है।"
+      placeholder: "जैसे : रश्मि-प, या दीपक-परिवार"
+    validations:
+      required: true
+  - type: dropdown
+    id: aadhaar
+    attributes:
+      label: "ॐ का कौन-सा संस्करण उपयोग किया?"
+      options: ["ॐ 0.1", "बुद्धिवेद (पुस्तक) का अध्याय 19", "पता नहीं"]
+    validations:
+      required: true
+  - type: checkboxes
+    id: prakar
+    attributes:
+      label: "अर्पण में क्या है?"
+      options:
+        - label: "ज्ञान-पत्रक (gyan)"
+        - label: "प्रश्नोत्तर (prashnottar)"
+        - label: "संवाद (samvad)"
+  - type: input
+    id: vishay
+    attributes:
+      label: "विषय और कक्षा"
+      placeholder: "जैसे : गणित (भिन्न), कक्षा 5"
+  - type: textarea
+    id: data
+    attributes:
+      label: "अर्पण का डेटा"
+      description: |
+        दो में से एक ढंग :
+        (क) `arpan.py` से बना अर्पण-पुलिन्दा (.zip) या `data.jsonl` यहाँ खींच कर छोड़ें (drag and drop); या
+        (ख) हर इकाई एक पङ्क्ति में, नीचे के नमूने जैसी। JSON न आता हो, तो सादे शब्दों में लिखें, जाँचकर्ता उसे बदल देंगे।
+      placeholder: |
+        {"prakar": "prashnottar", "srot": "अपना लिखा", "prashn": "शून्य किसने दिया?", "uttar": "...", "sanket": ["..."]}
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: parakh
+    attributes:
+      label: "परख-अङ्क (यदि अपने कम्प्यूटर पर om_pariksha चलायी हो)"
+      placeholder: "जैसे : 0.87"
+  - type: checkboxes
+    id: ghoshna
+    attributes:
+      label: "घोषणाएँ"
+      options:
+        - label: "इसमें किसी की निजी जानकारी नहीं है (पूरा नाम, फ़ोन, पता, ईमेल, आधार, विद्यालय का नाम, चित्र)।"
+          required: true
+        - label: "माता-पिता (या अभिभावक) ने इसे पढ़ कर स्वीकृत किया है।"
+          required: true
+        - label: "मैं इसे CC BY-SA 4.0 लाइसेंस में दे रहा/रही हूँ।"
+          required: true
+        - label: "यह मेरा अपना लिखा है; या जहाँ किसी और का है, उसका स्रोत लिखा है और उसे इस लाइसेंस में देने का अधिकार है।"
+          required: true

@@ -1,0 +1,81 @@
+# मॉडल-परख : केवल संरक्षक/जाँचकर्ता हाथ से चलाते हैं (Actions › model-parakh › Run workflow)।
+# सुरक्षा : कोड हमेशा main शाखा का चलता है; PR से केवल अर्पण की .jsonl/.md फ़ाइलें (डेटा) ली जाती हैं।
+# CPU पर qwen3:8b धीमा है (लगभग आधा से एक घण्टा); तेज़ परख के लिए model में qwen3:4b दें।
+name: model-parakh
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "PR सङ्ख्या (खाली : केवल ज्ञान-आधार की परख)"
+        required: false
+      arpan:
+        description: "अर्पण-फ़ोल्डर, जैसे arpan/2027-01-rashmi"
+        required: false
+      model:
+        description: "मॉडल"
+        default: "qwen3:8b"
+      baar:
+        description: "हर प्रश्न कितनी बार"
+        default: "3"
+permissions:
+  contents: read
+jobs:
+  parakh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: PR से केवल अर्पण-डेटा लाओ
+        if: inputs.pr != '' && inputs.arpan != ''
+        env:
+          PR: ${{ inputs.pr }}
+          ARPAN: ${{ inputs.arpan }}
+        run: |
+          case "$PR" in *[!0-9]*) echo "PR एक सङ्ख्या हो"; exit 1;; esac
+          case "$ARPAN" in arpan/*) ;; *) echo "अर्पण-फ़ोल्डर arpan/ से आरम्भ हो"; exit 1;; esac
+          case "$ARPAN" in *..*) echo "अमान्य पथ"; exit 1;; esac
+          git fetch origin "pull/$PR/head:pr-$PR"
+          mkdir -p "$ARPAN"
+          for f in $(git ls-tree --name-only "pr-$PR" "$ARPAN/" | grep -E '\.(jsonl|md)$'); do
+            git show "pr-$PR:$f" > "$f"
+          done
+          ls -la "$ARPAN"
+      - name: Ollama और मॉडल
+        env:
+          MODEL: ${{ inputs.model }}
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > ollama.log 2>&1 &) ; sleep 5
+          ollama pull "$MODEL"
+          ollama pull bge-m3
+          pip install numpy ollama
+      - name: स्थिर जाँच
+        if: inputs.arpan != ''
+        env:
+          ARPAN: ${{ inputs.arpan }}
+        run: python upkaran/arpan_jaanch.py "$ARPAN"
+      - name: मॉडल-परख
+        env:
+          OM_MODEL: ${{ inputs.model }}
+          BAAR: ${{ inputs.baar }}
+          ARPAN: ${{ inputs.arpan }}
+        run: |
+          case "$BAAR" in ''|*[!0-9]*) echo "baar एक सङ्ख्या हो"; exit 1;; esac
+          ARGS=(--baar "$BAAR" --markdown parakh.md)
+          [ -n "$ARPAN" ] && ARGS+=(--arpan "$ARPAN")
+          STATUS=0
+          python upkaran/model_parakh.py "${ARGS[@]}" || STATUS=$?
+          cat parakh.md >> "$GITHUB_STEP_SUMMARY"
+          exit $STATUS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parakh-parinam
+          path: |
+            parakh_parinam.json
+            parakh.md

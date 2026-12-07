@@ -1,0 +1,45 @@
+# हर PR और main पर : उपकरणों की परख, पूरे ज्ञान-आधार की स्थिर जाँच, और बदले हुए अर्पणों की जाँच।
+# सुरक्षा : केवल `pull_request` (fork का कोड पढ़ने-भर की अनुमति के साथ चलता है); कोई गुप्त कुञ्जी (secret) उपयोग नहीं।
+name: jaanch
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  sthir-jaanch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: उपकरणों की परख
+        run: |
+          pip install pytest
+          python -m pytest -q tests
+      - name: पूरे ज्ञान-आधार की जाँच
+        run: python upkaran/arpan_jaanch.py $(find gyan -name '*.jsonl' | sort) --keval-data --markdown gyan_report.md
+      - name: बदले हुए अर्पणों की जाँच
+        if: github.event_name == 'pull_request'
+        run: |
+          FOLDERS=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- arpan/ \
+                    | awk -F/ 'NF>=3 {print $1"/"$2}' | sort -u | while read d; do [ -d "$d" ] && echo "$d"; done)
+          if [ -z "$FOLDERS" ]; then echo "कोई नया अर्पण नहीं।" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          STATUS=0
+          python upkaran/arpan_jaanch.py $FOLDERS --markdown arpan_report.md || STATUS=$?
+          cat arpan_report.md >> "$GITHUB_STEP_SUMMARY"
+          exit $STATUS
+      - name: DCO (हर commit में Signed-off-by)
+        if: github.event_name == 'pull_request'
+        run: |
+          BAD=0
+          for c in $(git rev-list --no-merges "origin/${{ github.base_ref }}..HEAD"); do
+            if ! git log -1 --format=%B "$c" | grep -qE '^Signed-off-by: .+ <.+>'; then
+              echo "commit $c में Signed-off-by नहीं है (git commit -s से जोड़ें)"; BAD=1
+            fi
+          done
+          exit $BAD
