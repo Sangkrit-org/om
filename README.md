@@ -9,7 +9,7 @@
 ## चलाना · Run
 
 ```bash
-git clone https://github.com/Sangkrit-org/Sangkrit-org-om.git && cd Sangkrit-org-om
+git clone https://github.com/Sangkrit-org/om.git && cd om
 python -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 # Ollama : ollama.com से इंस्टॉल करें, फिर
