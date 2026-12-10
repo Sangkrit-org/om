@@ -23,6 +23,8 @@ jobs:
           python -m pytest -q tests
       - name: पूरे ज्ञान-आधार की जाँच
         run: python upkaran/arpan_jaanch.py $(find gyan -name '*.jsonl' | sort) --keval-data --markdown gyan_report.md
+      - name: निर्णय-पञ्जी की जाँच
+        run: python upkaran/nirnay_jaanch.py
       - name: बदले हुए अर्पणों की जाँच
         if: github.event_name == 'pull_request'
         run: |
