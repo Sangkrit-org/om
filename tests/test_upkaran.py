@@ -93,3 +93,20 @@ def test_swikar_aur_vitaran(tmp_path):
     r = subprocess.run(py + ["vitaran", "0.1"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     assert (nakal / "vitaran/om-0.1.zip").exists()
+
+
+def test_nirnay_panji():
+    import nirnay_jaanch as nj
+    assert nj.jaancho() == []
+
+
+def test_nirnay_dosh(tmp_path):
+    import nirnay_jaanch as nj
+    f = tmp_path / "p.jsonl"
+    f.write_text('{"id": "N0002", "dinank": "2026-1-1", "vishay": "x", "prashn": "क", "nirnay": "ख", '
+                 '"karan": "", "sutra": "ग", "nirnayak": "स"}\n'
+                 '{"id": "N0001", "dinank": "2026-01-01", "vishay": "niti", "prashn": "क", "nirnay": "ख", '
+                 '"karan": "ग", "sutra": ["घ"], "nirnayak": "स"}\n', encoding="utf-8")
+    d = nj.jaancho(f)
+    assert any("karan" in x for x in d) and any("dinank" in x for x in d)
+    assert any("vishay" in x for x in d) and any("sutra" in x for x in d) and any("क्रम" in x for x in d)
