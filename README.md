@@ -92,7 +92,7 @@ python upkaran/model_parakh.py --arpan arpan/NAMUNA         # मॉडल क�
 
 ## लाइसेंस · Licence
 
-कोड **AGPL-3.0-or-later** (`LICENSE`); इस भण्डार का ज्ञान-आधार, परख-शाला और संविधान **CC BY-SA 4.0** (`LICENSES/`)। पुस्तकों से बना निजी ज्ञान-आधार © राजेन्द्र कुमार पाण्डेय, सर्वाधिकार सुरक्षित, और इस भण्डार में नहीं है। लाइसेंस नामों का अधिकार नहीं देते : [NAME-POLICY.md](NAME-POLICY.md)। केवल परखे हुए, सांकृत द्वारा जारी संस्करण "ॐ x.y" कहलाते हैं।
+कोड **AGPL-3.0-or-later** (`LICENSE`); इस भण्डार का ज्ञान-आधार, परख-शाला और संविधान **CC BY-SA 4.0** (`LICENSES/`)। पुस्तकों से बना निजी ज्ञान-आधार © राजेन्द्र कुमार पाण्डेय, सर्वाधिकार सुरक्षित, और इस भण्डार में नहीं है। लाइसेंस नामों का अधिकार नहीं देते : [NAME-POLICY.md](NAME-POLICY.md)। केवल परखे हुए, सांकृत द्वारा जारी संस्करण "ॐ x.y" कहलाते हैं। अर्पण करने वाले सांकृत को अपने अर्पण उसकी पुस्तकों में (DRM वाली ई-पुस्तक सहित) उपयोग करने की अतिरिक्त अनुमति भी देते हैं; विवरण CONTRIBUTING.md में।
 
 Code AGPL-3.0-or-later; the knowledge in this repository, tests and constitution CC BY-SA 4.0. The full knowledge base built from the books is © Rajendra Kumar Pandey, all rights reserved, and is never published here. See NAME-POLICY.md for the name "Om".
 
