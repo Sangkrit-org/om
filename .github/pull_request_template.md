@@ -10,4 +10,5 @@
 - [ ] `python upkaran/arpan_jaanch.py arpan/<फ़ोल्डर>` चलाया, कोई दोष नहीं।
 - [ ] हर commit में `Signed-off-by:` है (`git commit -s`), [DCO](../DCO.txt) के अनुसार।
 - [ ] किसी की निजी जानकारी नहीं।
+- [ ] `ghoshna.md` की पाँचों घोषणाओं पर `[x]` (पुस्तकों में उपयोग की अनुमति सहित)।
 - [ ] (यदि चलायी हो) `upkaran/model_parakh.py --arpan ...` का परिणाम : ____
