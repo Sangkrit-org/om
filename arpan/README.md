@@ -5,7 +5,7 @@
 **PR से अर्पण भेजना :**
 
 1. नया फ़ोल्डर बनाओ : `arpan/<YYYY-MM>-<उपनाम>/`, जैसे `arpan/2027-02-deepak/`।
-2. उसमें `data.jsonl` (इकाइयाँ; रूप के लिए `gyan/README.md`) और `ghoshna.md` रखो। `NAMUNA/` को नकल करके बदलो; चारों घोषणाओं पर `[x]` आवश्यक है।
+2. उसमें `data.jsonl` (इकाइयाँ; रूप के लिए `gyan/README.md`) और `ghoshna.md` रखो। `NAMUNA/` को नकल करके बदलो; पाँचों घोषणाओं पर `[x]` आवश्यक है, जिनमें पाँचवीं सांकृत की पुस्तकों में उपयोग की अनुमति है (CONTRIBUTING.md देखें)।
 3. जाँच : `python upkaran/arpan_jaanch.py arpan/<फ़ोल्डर>`
 4. `git commit -s` से commit (DCO), फिर PR।
 
