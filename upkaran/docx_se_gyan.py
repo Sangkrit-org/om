@@ -63,6 +63,7 @@ def ikaiyan(docx_path: str, pustak: str, aarambh: bool = False, bina_shabdavali:
     pichla_shlok: dict | None = None
     sutra_patti = ""                 # संचालक सूत्र का नाम, उसके बाद की पट्टिका पहचानने के लिए
     parichay = 0                     # "इस पुस्तक के बारे में" के नीचे बचे अनुच्छेद
+    pichla_para = ""                 # श्लोक के पहले आधे भाग के लिए
 
     def jodo(prakar_naam: str, paath: str):
         paath = chhota(saaf(paath))
@@ -76,10 +77,12 @@ def ikaiyan(docx_path: str, pustak: str, aarambh: bool = False, bina_shabdavali:
             jodo("अध्याय-सार", "अध्याय-सार : " + " ".join(s.rstrip("।") + "।" for s in sar_sangrah))
         sar_sangrah = None
 
+    pattikayen = [0]
+
     def adhyay_mila(naam: str):
+        pattikayen[0] += 1
         for x in lambit:
-            x["srot"] = f"{pustak}/{naam}/{x.pop('_bhag')}"
-            x.pop("_shirshak")
+            x["_adhyay"] = naam
             out.append(x)
         lambit.clear()
 
@@ -100,6 +103,7 @@ def ikaiyan(docx_path: str, pustak: str, aarambh: bool = False, bina_shabdavali:
                 continue
             if not t:
                 continue
+            pichla_para, t_pichla = t, pichla_para
             if t == "इस पुस्तक के बारे में":
                 parichay = 3
                 continue
@@ -118,7 +122,9 @@ def ikaiyan(docx_path: str, pustak: str, aarambh: bool = False, bina_shabdavali:
                 jodo("आरम्भ", f"{shirshak} : {t}")
                 aarambh_chahiye = False
             if SHLOK.search(t):
-                pichla_shlok = {"paath": t}
+                ardh = t_pichla if (t_pichla and len(t_pichla) < 120 and t_pichla.rstrip().endswith(("।", "|"))
+                                    and not SHLOK.search(t_pichla)) else ""
+                pichla_shlok = {"paath": (ardh + " " + t).strip()}
                 continue
             if pichla_shlok is not None:
                 jodo("श्लोक", f"{pichla_shlok['paath']} — भावार्थ : {t}")
@@ -160,9 +166,13 @@ def ikaiyan(docx_path: str, pustak: str, aarambh: bool = False, bina_shabdavali:
                         continue
                     jodo("शब्दावली", f"{c[0]} : " + " ; ".join(x for x in c[1:] if x))
     sar_band()
-    for x in lambit:                          # अन्तिम "ॐ के लिए" के बाद का भाग (परिशिष्ट, शब्दकोश)
-        x["srot"] = f"{pustak}/{x.pop('_shirshak') or 'परिशिष्ट'}/{x.pop('_bhag')}"
-        out.append(x)
+    out.extend(lambit)                        # अन्तिम "ॐ के लिए" के बाद का भाग (परिशिष्ट, शब्दकोश)
+    # अध्याय-नाम "ॐ के लिए" पट्टिकाओं से, यदि पुस्तक में वे हर अध्याय में हों; नहीं तो अपने शीर्षक से
+    for x in out:
+        naam = x.pop("_adhyay", None) if pattikayen[0] >= 5 else None
+        shir = x.pop("_shirshak")
+        x.pop("_adhyay", None)
+        x["srot"] = f"{pustak}/{naam or shir or 'परिशिष्ट'}/{x.pop('_bhag')}".replace("\n", " ")
     dekhe, antim = set(), []
     for x in out:
         if x["paath"] not in dekhe:
