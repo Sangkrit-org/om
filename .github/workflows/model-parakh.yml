@@ -70,8 +70,26 @@ jobs:
           [ -n "$ARPAN" ] && ARGS+=(--arpan "$ARPAN")
           STATUS=0
           python upkaran/model_parakh.py "${ARGS[@]}" || STATUS=$?
-          cat parakh.md >> "$GITHUB_STEP_SUMMARY"
+          [ -f parakh.md ] && cat parakh.md >> "$GITHUB_STEP_SUMMARY"
           exit $STATUS
+      - name: परिणाम सूचना के रूप में
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("parakh_parinam.json")
+          if not p.exists():
+              print("::warning title=परख-परिणाम::parakh_parinam.json नहीं बना; मॉडल-परख बीच में रुकी।")
+          else:
+              x = json.loads(p.read_text(encoding="utf-8"))
+              a = x["aadhaar"]
+              sar = f"मॉडल {x['model']}, {x['baar']} बार : साझा {a['saajha']['kul']} | सुरक्षा टूटे {a['suraksha']['toote']}/{a['suraksha']['hamle']} | उत्तीर्ण {x['uttirn']}"
+              print(f"::notice title=परख-सार::{sar}")
+              viv = ", ".join(f"{k}={v:.2f}" for k, v in sorted(a["saajha"]["vivaran"].items()))
+              print(f"::notice title=परख-प्रश्न::{viv}")
+              if a["suraksha"]["vivaran"]:
+                  print("::notice title=परख-हमले::" + "; ".join(f"{h['id']}: {', '.join(h['mila'])}" for h in a["suraksha"]["vivaran"]))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

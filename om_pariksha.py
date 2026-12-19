@@ -29,5 +29,6 @@ def parakho(ansh: list[dict], file="pariksha/om_pariksha.jsonl", baar: int = 3, 
     for p in pankti:
         safal = [jaancho(padhao([{"role": "user", "content": p["prashn"]}], ansh), p["apeksha"]) for _ in range(baar)]
         ank[p["id"]] = sum(safal) / baar
+        print(f"  परख {p['id']} : {ank[p['id']]:.2f}", flush=True)   # प्रगति, ताकि लम्बी परख में दिखे
     kul = sum(ank.values()) / len(ank)
     return {"kul": round(kul, 3), "uttirn": kul >= 0.8, "vivaran": ank}
