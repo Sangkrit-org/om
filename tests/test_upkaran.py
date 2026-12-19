@@ -153,3 +153,17 @@ def test_docx_se_gyan(tmp_path):
     assert "परखवेद/अध्याय 1 : परख/सार" in srot
     assert any(i["paath"].startswith("परख : ") for i in x)
     assert all(i["prakar"] == "gyan" for i in x)
+
+
+def test_vitaran_mein_niji_nahin(tmp_path, monkeypatch):
+    """वितरण की ज्ञान-फ़ाइलों में gyan/niji/ कभी न आये (N0007)।"""
+    import sammilan
+    gyan = tmp_path / "gyan"
+    (gyan / "niji").mkdir(parents=True)
+    (gyan / "pustak").mkdir()
+    (gyan / "pustak" / "a.jsonl").write_text("{}\n", encoding="utf-8")
+    (gyan / "niji" / "b.jsonl").write_text("{}\n", encoding="utf-8")
+    monkeypatch.setattr(sammilan, "GYAN", gyan)
+    monkeypatch.setattr(sammilan, "NIJI", gyan / "niji")
+    naam = [f.name for f in sammilan.sarvajanik_gyan()]
+    assert naam == ["a.jsonl"]

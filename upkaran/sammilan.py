@@ -30,6 +30,12 @@ from arpan_jaanch import chhaap, jaancho  # noqa: E402
 
 MOOL = Path(__file__).resolve().parent.parent
 GYAN = MOOL / "gyan"
+NIJI = GYAN / "niji"   # पुस्तकों से बना निजी ज्ञान-आधार : वितरण में कभी नहीं (निर्णय-पञ्जी N0007)
+
+
+def sarvajanik_gyan() -> list[Path]:
+    """वितरण में जाने वाली ज्ञान-फ़ाइलें : gyan/ की सब .jsonl, gyan/niji/ को छोड़ कर।"""
+    return [f for f in sorted(GYAN.rglob("*.jsonl")) if NIJI not in f.parents]
 
 
 def nfc(x):
@@ -44,7 +50,7 @@ def nfc(x):
 
 def gyan_ikaiyan() -> list[tuple[Path, dict]]:
     out = []
-    for f in sorted(GYAN.rglob("*.jsonl")):
+    for f in sarvajanik_gyan():
         for pankti in open(f, encoding="utf-8"):
             if pankti.strip():
                 out.append((f, json.loads(pankti)))
@@ -101,7 +107,7 @@ def vitaran(sanskaran: str, parinam: str | None = None) -> int:
     if not re.fullmatch(r"\d+\.\d+(\.\d+)?", sanskaran):
         print("संस्करण इस रूप में दो : 0.1 या 1.0.2")
         return 1
-    r = jaancho([str(p) for p in sorted(GYAN.rglob("*.jsonl"))], keval_data=True)
+    r = jaancho([str(p) for p in sarvajanik_gyan()], keval_data=True)
     if r.dosh:
         print("ज्ञान-आधार में दोष हैं; वितरण रोका गया :")
         print("\n".join(r.dosh[:50]))
