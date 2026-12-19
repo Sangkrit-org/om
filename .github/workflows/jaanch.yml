@@ -25,6 +25,11 @@ jobs:
         run: python upkaran/arpan_jaanch.py $(find gyan -name '*.jsonl' | sort) --keval-data --markdown gyan_report.md
       - name: निर्णय-पञ्जी की जाँच
         run: python upkaran/nirnay_jaanch.py
+      - name: स्थापना-स्क्रिप्टों की जाँच
+        run: |
+          shellcheck sthapana/install.sh
+          OM_JAANCH=1 bash sthapana/install.sh
+          pwsh -NoProfile -Command '$e=$null;$t=$null;[void][System.Management.Automation.Language.Parser]::ParseFile("sthapana/install.ps1",[ref]$t,[ref]$e); if ($e) { $e | ForEach-Object { Write-Error $_.Message }; exit 1 }'
       - name: बदले हुए अर्पणों की जाँच
         if: github.event_name == 'pull_request'
         run: |

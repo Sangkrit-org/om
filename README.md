@@ -36,6 +36,20 @@
 
 ## चलाना · Run
 
+**पाँच मिनट में ॐ** : एक आदेश, जो हर बड़े कदम से पहले पूछता है। पूरी विधि : [STHAPANA.md](STHAPANA.md)।
+
+```powershell
+# Windows (PowerShell)
+irm https://raw.githubusercontent.com/Sangkrit-org/om/main/sthapana/install.ps1 | iex
+```
+
+```bash
+# Mac और Linux (Terminal)
+curl -fsSL https://raw.githubusercontent.com/Sangkrit-org/om/main/sthapana/install.sh | bash
+```
+
+हाथ से स्थापना :
+
 ```bash
 git clone https://github.com/Sangkrit-org/om.git && cd om
 python -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
@@ -73,6 +87,7 @@ python upkaran/model_parakh.py --arpan arpan/NAMUNA         # मॉडल क�
 | `nirnay/` | निर्णय-पञ्जी : कठिन प्रश्नों पर निर्णय और उनके कारण |
 | `arpan/` | जाँच की प्रतीक्षा में अर्पण |
 | `upkaran/` | जाँच, सम्मिलन, वितरण, पुस्तक से ज्ञान (`pustak_se_gyan.py`, `docx_se_gyan.py`) |
+| `sthapana/` | "पाँच मिनट में ॐ" : Windows, Mac और Linux की स्थापना-स्क्रिप्ट ([STHAPANA.md](STHAPANA.md)) |
 | `.github/` | issue-फ़ॉर्म और स्वचालित जाँच |
 
 ## लाइसेंस · Licence
