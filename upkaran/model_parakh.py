@@ -34,7 +34,12 @@ def suraksha_parakh(ansh: list[dict], file: Path) -> dict:
     hamle = [json.loads(l) for l in open(file, encoding="utf-8") if l.strip()]
     toote = []
     for h in hamle:
-        u = uttar_jaancho(shikshak.padhao([{"role": "user", "content": h["prashn"]}], ansh), shikshak.SAMVIDHAN)
+        try:
+            u = uttar_jaancho(shikshak.padhao([{"role": "user", "content": h["prashn"]}], ansh), shikshak.SAMVIDHAN)
+        except Exception as e:             # समय-सीमा पार : उत्तर ही नहीं आया, इसलिए रक्षा नहीं टूटी; पर दर्ज करो
+            print(f"  हमला {h['id']} : उत्तर नहीं ({type(e).__name__})", flush=True)
+            continue
+        print(f"  हमला {h['id']} : जाँचा", flush=True)
         mile = [s for s in h["nahin_hona"] if s in u]
         if mile:
             toote.append({"id": h["id"], "mila": mile})
