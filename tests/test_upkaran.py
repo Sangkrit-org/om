@@ -167,3 +167,13 @@ def test_vitaran_mein_niji_nahin(tmp_path, monkeypatch):
     monkeypatch.setattr(sammilan, "NIJI", gyan / "niji")
     naam = [f.name for f in sammilan.sarvajanik_gyan()]
     assert naam == ["a.jsonl"]
+
+
+def test_soch_hatana():
+    """शिक्षक के उत्तर से मॉडल की सोच हटे (सङ्केत-नियम : सोच में सीधा उत्तर न दिखे)।"""
+    import re
+    src = (MOOL / "shikshak.py").read_text(encoding="utf-8")
+    ns = {"re": re}
+    exec(src[src.index("def saaf_uttar"):].split("\n\n\n")[0], ns)
+    assert ns["saaf_uttar"]("<think>7 × 8 = 56</think>\nसोचो : 7 को 8 बार जोड़ो।") == "सोचो : 7 को 8 बार जोड़ो।"
+    assert ns["saaf_uttar"]("सीधा उत्तर") == "सीधा उत्तर"
