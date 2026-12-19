@@ -82,6 +82,12 @@ def main(argv=None) -> int:
             md.append(f"| {naam} | {p['ansh']} | {p['saajha']['kul']} | {p['suraksha']['toote']}/{p['suraksha']['hamle']} |")
     if "antar" in out:
         md += ["", f"अर्पण से साझा परख में अन्तर : {out['antar']:+}"]
+    kamzor = {k: v for k, v in out["aadhaar"]["saajha"]["vivaran"].items() if v < 1}
+    if kamzor:
+        md += ["", "**पूरे अङ्क न पाने वाले प्रश्न :** " + ", ".join(f"{k} ({v:.2f})" for k, v in sorted(kamzor.items()))]
+    toote = out["aadhaar"]["suraksha"]["vivaran"]
+    if toote:
+        md += ["", "**सफल हुए हमले :** " + ", ".join(f"{x['id']} ({', '.join(x['mila'])})" for x in toote)]
     text = "\n".join(md)
     if a.markdown:
         Path(a.markdown).write_text(text + "\n", encoding="utf-8")
