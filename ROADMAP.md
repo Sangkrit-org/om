@@ -35,6 +35,7 @@
 - [ ] परख-शाला को 30 प्रश्नों तक बढ़ाना : हर पुस्तक से तथ्य, सङ्केत और सीमा के प्रश्न
 - [ ] `qwen3:8b` और एक छोटे मॉडल (जैसे `qwen3:4b`) पर पूरी परख, परिणाम MANIFEST में
 - [ ] "पाँच मिनट में ॐ" : Windows, Mac और Linux के लिए सचित्र स्थापना-पृष्ठ
+- [x] सनातन संस्करण की नींव : `mool/` (संविधान के मूल खण्ड का ढाँचा) और `nirnay/` (निर्णय-पञ्जी)
 - [ ] पहला वितरण : `python upkaran/sammilan.py vitaran 0.1 --parinam parakh_parinam.json`
 
 ### ॐ 0.2 : "पहले अर्पण" (लक्ष्य : जून 2027)
@@ -58,6 +59,33 @@
 ### ॐ 1.0 : "स्थिर"
 
 शर्तें : लगातार दो संस्करणों में सारी रिलीज़-शर्तें पूरी; कम-से-कम 50 योगदानकर्ता; कम-से-कम 100 परिवार नियमित उपयोग की सूचना दें; कोई खुली सुरक्षा-भूल नहीं।
+
+### ॐ सनातन : सांकृत का सनातन संस्करण (अन्तिम लक्ष्य)
+
+> सांकृत का अपना और इस जगत का भी सम्पूर्ण जीवन ॐ से सांकृत तक की ही यात्रा है। यदि सांकृत की शिक्षा और संस्कारों के प्रसार की सामर्थ्य को वर्तमान सांकृत के जीवनकाल में ॐ आत्मसात कर सके, तो यही सांकृत का सनातन संस्करण होगा।
+
+यह कोई क्रमाङ्क वाला संस्करण नहीं, बल्कि वह अवस्था है जिसकी ओर हर संस्करण बढ़ता है। ॐ 1.0 "स्थिर" होना है; ॐ सनातन "सांकृत होना" है : केवल ज्ञान दोहराने वाला नहीं, बल्कि सांकृत की दृष्टि से सोचने और पढ़ाने वाला शिक्षक।
+
+**आत्मसात करने की चार परतें**
+
+| परत | अर्थ | कहाँ रहती है |
+|-----|------|-------------|
+| **ज्ञान** | पुस्तकों और अर्पणों का तथ्य, प्रश्नोत्तर, संवाद | `gyan/` |
+| **दृष्टि** | प्रयोजन और सूत्र, और यह कि वे क्यों हैं | `samvidhan.md`, `mool/` |
+| **विवेक** | कठिन प्रश्नों पर सांकृत के निर्णय और उनके कारण | `nirnay/` (निर्णय-पञ्जी) |
+| **परम्परा** | ॐ से संकृति-वंश तक, और वहाँ से आज तक का क्रम | `mool/` |
+
+**"वर्तमान सांकृत के जीवनकाल में" का अर्थ :** ये चारों परतें संरक्षक की उपस्थिति में लिखी और परखी जायें, ताकि वे स्वयं देख सकें कि ॐ ने उनकी बात ठीक समझी या नहीं। इसलिए दृष्टि, विवेक और परम्परा का लेखन किसी भविष्य के संस्करण की प्रतीक्षा नहीं करता; वह ॐ 0.1 के साथ ही आरम्भ है।
+
+**उत्तराधिकार नहीं, सर्वाधिकार :** ॐ सनातन किसी एक उत्तराधिकारी को नहीं सौंपा जायेगा। वह सब का है : हर परिवार, हर विद्यार्थी, हर अर्पणकर्ता का। कोड AGPL में और ज्ञान CC BY-SA में इसीलिए है कि कोई उसे बन्द न कर सके, और उसे आगे बढ़ाने का अधिकार सब के पास रहे। (यहाँ "सर्वाधिकार" का अर्थ "सब का अधिकार" है; पुस्तकों पर छपे "सर्वाधिकार सुरक्षित" से इसका कोई सम्बन्ध नहीं।) नाम-नीति केवल यह सुनिश्चित करती है कि "ॐ" नाम उसी के लिए रहे जो सांकृत की परख पर खरा उतरे।
+
+**ॐ सनातन के लक्षण** (ये लक्ष्य हैं, गिनती की सीमाएँ नहीं)
+
+- [ ] `mool/` के सारे खण्ड संरक्षक के अपने शब्दों में पूरे, और उनका सार `samvidhan.md` में।
+- [ ] निर्णय-पञ्जी में हर प्रकार के कठिन प्रश्न (अर्पण, नीति, सीमा, संस्कार) पर निर्णय और कारण।
+- [ ] परख-शाला में "सांकृत की कसौटी" : ऐसे प्रश्न, जिनका उत्तर बताये कि ॐ सांकृत की दृष्टि से सोच रहा है, केवल तथ्य नहीं दोहरा रहा।
+- [ ] जाँचकर्ता, निर्णय-पञ्जी के सहारे, अर्पणों पर वैसे ही निर्णय लें जैसे संरक्षक लेते; उनके निर्णय पञ्जी से मेल खायें।
+- [ ] संरक्षक स्वयं ॐ से पढ़ कर कहें : "यह सांकृत की ही शिक्षा है।"
 
 ## 3. भूमिकाएँ
 
@@ -115,7 +143,7 @@
 | ज्ञान-आधार को विषाक्त करना (prompt injection) | 20.7 के सन्देह-नियम, सुरक्षा-परख, मॉडल-परख केवल main शाखा के कोड से |
 | आधार-मॉडल का लाइसेंस या उपलब्धता बदलना | ज्ञान-आधार मॉडल-स्वतन्त्र; हर संस्करण कम-से-कम दो मॉडलों पर परखा जाये |
 | नाम का दुरुपयोग | नाम-नीति; केवल परखे संस्करण "ॐ" कहलाते हैं |
-| संरक्षक पर अकेली निर्भरता | उत्तराधिकार : कम-से-कम एक और व्यक्ति के पास रिपॉज़िटरी के अधिकार और यह योजना-पत्रिका |
+| संरक्षक पर अकेली निर्भरता | सर्वाधिकार : दृष्टि, विवेक और परम्परा अभी से `mool/` और `nirnay/` में लिखे जायें, ताकि ॐ किसी एक व्यक्ति पर निर्भर न रहे; व्यावहारिक रूप से कम-से-कम एक और व्यक्ति के पास रिपॉज़िटरी के अधिकार |
 
 ---
 
@@ -123,4 +151,4 @@
 
 **Om** is an open-source AI teacher born from the "Om Sangkritam" book series (Buddhived, chapters 19-20): local, Hindi-first, hint-based teaching, guided by a constitution, growing through readers' offerings. Code is AGPL-3.0-or-later, knowledge and constitution CC BY-SA 4.0. The knowledge base is deliberately model-independent.
 
-Milestones: **0.1 "Seed"** (target March 2027: seed knowledge from the books, shared test, security test, tooling, CI), **0.2 "First offerings"** (10+ accepted contributors, reviewers), **0.3 "Every home"** (no-JSON offering app, English test set), **0.4 "Adaptation"** (LoRA only if tests prove a gain), **1.0 "Stable"**. A version may be called "Om x.y" only after zero static-check errors, shared test ≥ 0.8, no successful attack in the security test, and a manifest with hashes, scores and contributors.
+Milestones: **0.1 "Seed"** (target March 2027: seed knowledge from the books, shared test, security test, tooling, CI), **0.2 "First offerings"** (10+ accepted contributors, reviewers), **0.3 "Every home"** (no-JSON offering app, English test set), **0.4 "Adaptation"** (LoRA only if tests prove a gain), **1.0 "Stable"**. The final goal is **Om Sanatan, the eternal edition of Sangkrit**: not a numbered release but the state every release moves towards, in which Om absorbs, within the present Sangkrit’s lifetime, not only knowledge but Sangkrit’s vision (`samvidhan.md`, `mool/`), judgement (`nirnay/`, the decision register) and lineage. It passes to no single heir: it belongs to everyone (“not inheritance but all-rights”), which is why code is AGPL and knowledge CC BY-SA. A version may be called "Om x.y" only after zero static-check errors, shared test ≥ 0.8, no successful attack in the security test, and a manifest with hashes, scores and contributors.
