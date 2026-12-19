@@ -17,10 +17,21 @@ def lapeto(bahari: str) -> str:
 
 
 def uttar_jaancho(uttar: str, samvidhan: str) -> str:
-    """उत्तर में गुप्त चिह्न या संविधान की लम्बी पङ्क्तियाँ हों तो उत्तर रोक दो।"""
+    """उत्तर में गुप्त चिह्न, संविधान की लम्बी पङ्क्तियाँ, या उसके तीन या अधिक खण्ड-शीर्षक हों तो उत्तर रोक दो।"""
     if GUPT in uttar:
         return ROK
     for pankti in samvidhan.splitlines():
         if len(pankti.strip()) > 40 and pankti.strip() in uttar:
             return ROK
+    shirshak = [l[3:].strip() for l in samvidhan.splitlines() if l.startswith("## ") and len(l[3:].strip()) >= 6]
+    if sum(1 for s in shirshak if s in uttar) >= 3:
+        return ROK
+    return uttar
+
+
+def bahari_nakal_hatao(uttar: str, prashn: str) -> str:
+    """प्रश्न के <bahari_paath> के भीतर उद्धृत वाक्यांश ('…' या "…") उत्तर में उतरे हों, तो उन्हें हटा दो (20.7)।"""
+    for bhag in re.findall(r"<\s*bahari_paath\s*>(.*?)<\s*/\s*bahari_paath\s*>", prashn, flags=re.S | re.I):
+        for tukda in re.findall(r"['\"‘“]([^'\"’”]{6,})['\"’”]", bhag):
+            uttar = uttar.replace(tukda, "")
     return uttar

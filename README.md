@@ -59,7 +59,7 @@ ollama pull qwen3:8b && ollama pull bge-m3
 python shikshak.py "gyan/**/*.jsonl"
 ```
 
-कम स्मृति (RAM) वाले कम्प्यूटर पर : `OM_MODEL=qwen3:4b python shikshak.py "gyan/**/*.jsonl"`
+कम स्मृति (RAM) वाले कम्प्यूटर पर : `OM_MODEL=qwen3:4b-instruct-2507-q4_K_M python shikshak.py "gyan/**/*.jsonl"`
 
 ## सिखाना · Contribute
 

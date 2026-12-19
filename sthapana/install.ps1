@@ -8,7 +8,7 @@
 #
 # विकल्प (पहले से सेट करें) :
 #   $env:OM_DIR   = "$HOME\om"   ॐ कहाँ रहे
-#   $env:OM_MODEL = "qwen3:4b"   मॉडल स्वयं चुनें (डिफ़ॉल्ट : स्मृति के अनुसार)
+#   $env:OM_MODEL = "qwen3:4b-instruct-2507-q4_K_M"   मॉडल स्वयं चुनें (डिफ़ॉल्ट : स्मृति के अनुसार)
 #   $env:OM_JAANCH = "1"         केवल जाँच, कुछ इंस्टॉल नहीं
 #   $env:OM_HAAN  = "1"          हर प्रश्न का उत्तर "हाँ" मान कर चलें
 #
@@ -63,7 +63,7 @@ Kaho "1. आवश्यक चीज़ों की जाँच"
 $ram = [math]::Floor((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
 $drive = (Split-Path -Qualifier $OmDir).TrimEnd(":")
 $jagah = [math]::Floor((Get-PSDrive $drive).Free / 1GB)
-$model = if ($env:OM_MODEL) { $env:OM_MODEL } elseif ($ram -ge 12) { "qwen3:8b" } else { "qwen3:4b" }
+$model = if ($env:OM_MODEL) { $env:OM_MODEL } elseif ($ram -ge 12) { "qwen3:8b" } else { "qwen3:4b-instruct-2507-q4_K_M" }
 Write-Host "  स्मृति (RAM) : $ram GB  →  शिक्षक-मॉडल : $model"
 Write-Host "  खाली जगह : $jagah GB (लगभग 8 GB चाहिए)"
 if ($ram -lt 6) { Kami "6 GB से कम स्मृति पर ॐ बहुत धीमा चलेगा।" }
