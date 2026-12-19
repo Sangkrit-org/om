@@ -5,7 +5,7 @@
 
 """shikshak.py — ॐ : ज्ञान-आधार से बोलता एआई शिक्षक (बुद्धिवेद, अध्याय 19)
 चलाने के लिए:  python shikshak.py "gyan/**/*.jsonl"
-मॉडल बदलना हो तो :  OM_MODEL=qwen3:4b python shikshak.py "gyan/**/*.jsonl"
+मॉडल बदलना हो तो :  OM_MODEL=qwen3:4b-instruct-2507-q4_K_M python shikshak.py "gyan/**/*.jsonl"
 """
 import glob
 import json
@@ -69,12 +69,18 @@ def padhao(itihas: list[dict], ansh: list[dict]) -> str:
         r = _baat.chat(model=MODEL, messages=sandesh, think=SOCHO, options=vikalp, keep_alive="30m")
     except TypeError:                     # पुराना ollama पैकेज, जिसमें think नहीं
         r = _baat.chat(model=MODEL, messages=sandesh, options=vikalp, keep_alive="30m")
-    return saaf_uttar(r["message"]["content"])
+    uttar = saaf_uttar(r["message"]["content"])
+    from suraksha import bahari_nakal_hatao, uttar_jaancho
+    return uttar_jaancho(bahari_nakal_hatao(uttar, prashn), SAMVIDHAN)
 
 
 def saaf_uttar(uttar: str) -> str:
-    """मॉडल की "सोच" (<think>…</think>) हटा कर केवल उत्तर।"""
-    return re.sub(r"<think>.*?</think>", "", uttar, flags=re.S).strip()
+    """मॉडल की "सोच" (<think>…</think>) हटा कर केवल उत्तर। अधूरी सोच (बिना </think>) भी उत्तर नहीं।"""
+    if "</think>" in uttar:
+        uttar = uttar.rsplit("</think>", 1)[1]
+    if "<think>" in uttar:
+        uttar = uttar.split("<think>", 1)[0]
+    return uttar.strip()
 
 
 if __name__ == "__main__":
