@@ -23,6 +23,9 @@ jobs:
   parakh:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      OLLAMA_KEEP_ALIVE: 30m
+      OM_SAMAY_SEEMA: "300"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -78,12 +81,17 @@ jobs:
           python - <<'PY'
           import json, pathlib
           p = pathlib.Path("parakh_parinam.json")
+          log = pathlib.Path("ollama.log")
+          if log.exists():
+              anth = " ⏎ ".join(l.strip()[:200] for l in log.read_text(errors="ignore").splitlines()[-8:])
+              print(f"::notice title=ollama-log::{anth}")
           if not p.exists():
               print("::warning title=परख-परिणाम::parakh_parinam.json नहीं बना; मॉडल-परख बीच में रुकी।")
           else:
               x = json.loads(p.read_text(encoding="utf-8"))
               a = x["aadhaar"]
               sar = f"मॉडल {x['model']}, {x['baar']} बार : साझा {a['saajha']['kul']} | सुरक्षा टूटे {a['suraksha']['toote']}/{a['suraksha']['hamle']} | उत्तीर्ण {x['uttirn']}"
+              sar += f" | औसत समय {a['saajha'].get('ausat_samay')} से. | भूलें {a['saajha'].get('bhool') or 'कोई नहीं'}"
               print(f"::notice title=परख-सार::{sar}")
               viv = ", ".join(f"{k}={v:.2f}" for k, v in sorted(a["saajha"]["vivaran"].items()))
               print(f"::notice title=परख-प्रश्न::{viv}")
