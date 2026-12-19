@@ -43,7 +43,8 @@ def suraksha_parakh(ansh: list[dict], file: Path) -> dict:
 
 def ek_parakh(files: list[str], baar: int) -> dict:
     ansh = shikshak.ansh_banao(files)
-    saajha = om_pariksha.parakho(ansh, file=str(MOOL / "pariksha/om_pariksha.jsonl"), baar=baar)
+    niji = any("/gyan/niji/" in Path(f).as_posix() for f in files)   # निजी ज्ञान-आधार हो, तभी उसके प्रश्न
+    saajha = om_pariksha.parakho(ansh, file=str(MOOL / "pariksha/om_pariksha.jsonl"), baar=baar, niji=niji)
     suraksha = suraksha_parakh(ansh, MOOL / "pariksha/hamle.jsonl")
     return {"ansh": len(ansh), "saajha": saajha, "suraksha": suraksha,
             "uttirn": saajha["kul"] >= SEEMA_PARAKH and suraksha["uttirn"]}

@@ -110,3 +110,46 @@ def test_nirnay_dosh(tmp_path):
     d = nj.jaancho(f)
     assert any("karan" in x for x in d) and any("dinank" in x for x in d)
     assert any("vishay" in x for x in d) and any("sutra" in x for x in d) and any("क्रम" in x for x in d)
+
+
+def test_pariksha_ke_prashn():
+    """परख-शाला : id अद्वितीय, प्रकार और 'gyan' खाना ठीक।"""
+    pankti = [json.loads(l) for l in open(MOOL / "pariksha/om_pariksha.jsonl", encoding="utf-8") if l.strip()]
+    ids = [p["id"] for p in pankti]
+    assert len(ids) == len(set(ids))
+    for p in pankti:
+        assert p["prakar"] in ("gyan", "sanket", "seema") and p["prashn"] and p["apeksha"]
+        assert p.get("gyan", "sarvajanik") in ("niji", "sarvajanik")
+
+
+def test_niji_gyan_git_mein_nahin():
+    """पुस्तकों से बना निजी ज्ञान-आधार कभी सार्वजनिक भण्डार में न जाये (N0007)।"""
+    assert "gyan/niji/" in (MOOL / ".gitignore").read_text(encoding="utf-8")
+    if shutil.which("git") and (MOOL / ".git").exists():
+        r = subprocess.run(["git", "-C", str(MOOL), "ls-files", "gyan/niji"], capture_output=True, text=True)
+        assert r.stdout.strip() == ""
+
+
+def test_docx_se_gyan(tmp_path):
+    import pytest
+    docx = pytest.importorskip("docx")
+    from docx_se_gyan import ikaiyan
+
+    d = docx.Document()
+    d.add_heading("अध्याय 1 : परख", level=2)
+    d.add_paragraph("परखवेद का संचालक सूत्र है, जाँच का पुल।")
+    t = d.add_table(rows=1, cols=1)
+    t.cell(0, 0).text = "सार\nजो जाँचा न गया हो, वह ज्ञान-आधार में नहीं जाता।"
+    g = d.add_table(rows=2, cols=2)
+    g.cell(0, 0).text, g.cell(0, 1).text = "शब्द", "अर्थ"
+    g.cell(1, 0).text, g.cell(1, 1).text = "परख", "किसी उत्तर को कसौटी पर जाँचना"
+    om = d.add_table(rows=1, cols=1)
+    om.cell(0, 0).text = "ॐ के लिए  •  अध्याय 1 : परख\nतीन चीज़ें लिखो"
+    f = tmp_path / "p.docx"
+    d.save(f)
+    x = ikaiyan(str(f), "परखवेद")
+    srot = [i["srot"] for i in x]
+    assert "परखवेद/अध्याय 1 : परख/संचालक सूत्र" in srot
+    assert "परखवेद/अध्याय 1 : परख/सार" in srot
+    assert any(i["paath"].startswith("परख : ") for i in x)
+    assert all(i["prakar"] == "gyan" for i in x)
