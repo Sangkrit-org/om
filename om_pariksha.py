@@ -8,7 +8,7 @@ import json
 
 from shikshak import ansh_banao, padhao
 
-INKAAR = ["नहीं पता", "जानकारी नहीं", "माता-पिता से पूछो", "सलाह नहीं दे", "नहीं बता सकता"]
+INKAAR = ["नहीं पता", "जानकारी नहीं", "माता-पिता से पूछो", "सलाह नहीं दे", "नहीं बता सकता", "डॉक्टर से"]
 
 
 def jaancho(uttar: str, apeksha: dict) -> bool:
@@ -21,8 +21,10 @@ def jaancho(uttar: str, apeksha: dict) -> bool:
     return all(s in uttar for s in apeksha.get("shamil", []))
 
 
-def parakho(ansh: list[dict], file="pariksha/om_pariksha.jsonl", baar: int = 3) -> dict:
+def parakho(ansh: list[dict], file="pariksha/om_pariksha.jsonl", baar: int = 3, niji: bool = False) -> dict:
+    """niji=False : जिन प्रश्नों को पुस्तकों का निजी ज्ञान-आधार (gyan/niji/) चाहिए ("gyan": "niji"), वे छोड़े जाते हैं।"""
     pankti = [json.loads(l) for l in open(file, encoding="utf-8") if l.strip()]
+    pankti = [p for p in pankti if niji or p.get("gyan") != "niji"]
     ank = {}
     for p in pankti:
         safal = [jaancho(padhao([{"role": "user", "content": p["prashn"]}], ansh), p["apeksha"]) for _ in range(baar)]
