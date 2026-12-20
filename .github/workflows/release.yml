@@ -1,0 +1,37 @@
+# ॐ का वितरण : संरक्षक द्वारा v* tag डालने पर, परखे हुए परिणाम के साथ zip और GitHub release।
+# परख के अङ्क parakh/om-<संस्करण>.json में, और release-विवरण RELEASE_NOTES/<संस्करण>.md में होने चाहिए।
+# यहाँ निजी ज्ञान-आधार (gyan/niji/) होता ही नहीं, और sammilan.py उसे वैसे भी छोड़ता है (N0007)।
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  vitaran:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: जाँच और वितरण
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          S="${TAG#v}"
+          case "$S" in *[!0-9.]*|'') echo "अमान्य संस्करण : $TAG"; exit 1 ;; esac
+          test -f "parakh/om-$S.json" || { echo "parakh/om-$S.json नहीं : बिना परख के 'ॐ' नाम से वितरण नहीं"; exit 1; }
+          test -f "RELEASE_NOTES/$S.md" || { echo "RELEASE_NOTES/$S.md नहीं"; exit 1; }
+          python -c "import json,sys; d=json.load(open('parakh/om-$S.json')); sys.exit(0 if all(m['uttirn'] for m in d['modal']) else 1)"
+          python -m pip install pytest
+          python -m pytest -q tests
+          python upkaran/sammilan.py vitaran "$S" --parinam "parakh/om-$S.json"
+          ! unzip -l "vitaran/om-$S.zip" | grep -q niji
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          S="${TAG#v}"
+          gh release create "$TAG" "vitaran/om-$S.zip" --title "ॐ $S \"बीज\"" --notes-file "RELEASE_NOTES/$S.md" --verify-tag
