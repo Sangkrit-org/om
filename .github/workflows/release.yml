@@ -5,6 +5,11 @@ name: release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "पहले से बना tag, जैसे v0.1 (release हाथ से बना हो, तो zip और विवरण जोड़ने के लिए)"
+        required: true
 permissions:
   contents: write
 jobs:
@@ -12,12 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: जाँच और वितरण
         env:
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           S="${TAG#v}"
           case "$S" in *[!0-9.]*|'') echo "अमान्य संस्करण : $TAG"; exit 1 ;; esac
@@ -31,7 +38,13 @@ jobs:
       - name: GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           S="${TAG#v}"
-          gh release create "$TAG" "vitaran/om-$S.zip" --title "ॐ $S \"बीज\"" --notes-file "RELEASE_NOTES/$S.md" --verify-tag
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # release पहले से है (जैसे हाथ से बना) : zip जोड़ो और विवरण भरो
+            gh release upload "$TAG" "vitaran/om-$S.zip" --clobber
+            gh release edit "$TAG" --notes-file "RELEASE_NOTES/$S.md"
+          else
+            gh release create "$TAG" "vitaran/om-$S.zip" --title "ॐ $S \"बीज\"" --notes-file "RELEASE_NOTES/$S.md" --verify-tag
+          fi
