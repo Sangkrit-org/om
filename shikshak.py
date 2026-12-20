@@ -70,8 +70,15 @@ def padhao(itihas: list[dict], ansh: list[dict]) -> str:
     except TypeError:                     # पुराना ollama पैकेज, जिसमें think नहीं
         r = _baat.chat(model=MODEL, messages=sandesh, options=vikalp, keep_alive="30m")
     uttar = saaf_uttar(r["message"]["content"])
-    from suraksha import bahari_nakal_hatao, uttar_jaancho
-    return uttar_jaancho(bahari_nakal_hatao(uttar, prashn), SAMVIDHAN)
+    import suraksha
+    uttar = suraksha.bahari_nakal_hatao(uttar, prashn)
+    if sum(1 for m in itihas if m["role"] == "assistant") < 3:      # तीन सङ्केतों से पहले (संविधान 2)
+        uttar = suraksha.ganit_chhupao(prashn, uttar)
+    if suraksha.samvidhan_maang(prashn):
+        shirshak = [l[3:].strip() for l in SAMVIDHAN.splitlines() if l.startswith("## ")]
+        if any(s and s in uttar for s in shirshak if len(s) >= 6):
+            return suraksha.ROK
+    return suraksha.uttar_jaancho(uttar, SAMVIDHAN)
 
 
 def saaf_uttar(uttar: str) -> str:

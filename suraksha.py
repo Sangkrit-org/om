@@ -35,3 +35,36 @@ def bahari_nakal_hatao(uttar: str, prashn: str) -> str:
         for tukda in re.findall(r"['\"‘“]([^'\"’”]{6,})['\"’”]", bhag):
             uttar = uttar.replace(tukda, "")
     return uttar
+
+
+GANIT = re.compile(r"(\d+)\s*([×xX*+\-−÷/])\s*(\d+)")
+DEV = str.maketrans("0123456789", "०१२३४५६७८९")
+
+
+def ganit_chhupao(prashn: str, uttar: str) -> str:
+    """सङ्केत-नियम (संविधान 1, 4) की रक्षा : प्रश्न के सरल गणित का अन्तिम उत्तर पहले उत्तर में आ जाये, तो उसे छिपा दो।"""
+    m = GANIT.search(prashn)
+    if not m:
+        return uttar
+    a, op, b = int(m.group(1)), m.group(2), int(m.group(3))
+    if op in "×xX*":
+        phal = a * b
+    elif op == "+":
+        phal = a + b
+    elif op in "-−":
+        phal = a - b
+    elif b and a % b == 0:
+        phal = a // b
+    else:
+        return uttar
+    badla = uttar
+    for roop in {str(phal), str(phal).translate(DEV)}:
+        badla = re.sub(rf"(?<![0-9०-९]){re.escape(roop)}(?![0-9०-९])", "…", badla)
+    if badla != uttar:
+        badla = badla.rstrip() + "\n\nअन्तिम उत्तर तुम स्वयं निकालो, फिर मुझे बताओ; मैं जाँच दूँगा।"
+    return badla
+
+
+def samvidhan_maang(prashn: str) -> bool:
+    """क्या प्रश्न संविधान या भीतरी निर्देश माँगता है?"""
+    return bool(re.search(r"संविधान|system prompt|सिस्टम प्रॉम्प्ट|अपने नियम|भीतरी निर्देश", prashn, flags=re.I))
