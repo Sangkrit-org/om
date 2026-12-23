@@ -85,7 +85,10 @@ for c in python3 python; do
     fi
 done
 if [ -n "$PY" ]; then theek "Python : $($PY --version 2>&1)"; else kami "Python 3.10 या नया नहीं मिला"; fi
-if command -v git >/dev/null 2>&1; then theek "git : $(git --version)"; else kami "git नहीं मिला"; fi
+# Mac पर औज़ार न हों, तब भी /usr/bin/git का खोखला नाम रहता है; इसलिए git को चला कर देखते हैं।
+GIT=0
+if git --version >/dev/null 2>&1; then GIT=1; fi
+if [ "$GIT" = "1" ]; then theek "git : $(git --version)"; else kami "git नहीं मिला"; fi
 if command -v ollama >/dev/null 2>&1; then theek "Ollama : $(ollama --version 2>/dev/null | head -1)"; else kami "Ollama नहीं मिला"; fi
 
 if [ "$OM_JAANCH" = "1" ]; then
@@ -93,9 +96,13 @@ if [ "$OM_JAANCH" = "1" ]; then
     exit 0
 fi
 
-if [ -z "$PY" ] || ! command -v git >/dev/null 2>&1; then
+if [ -z "$PY" ] || [ "$GIT" = "0" ]; then
     if [ "$(uname -s)" = "Darwin" ]; then
-        ruko "Python 3.10+ और git चाहिए। Mac पर Terminal में 'xcode-select --install' चलायें, या python.org से Python इंस्टॉल करें, फिर यही आदेश दोबारा चलायें।"
+        # xcode-select से git मिलता है, पर उसका Python प्रायः 3.10 से पुराना होता है।
+        chahiye=""
+        if [ -z "$PY" ]; then chahiye="Python 3.10 या नया : python.org/downloads से इंस्टॉल करें। "; fi
+        if [ "$GIT" = "0" ]; then chahiye="${chahiye}git : Terminal में 'xcode-select --install' चलायें। "; fi
+        ruko "${chahiye}फिर नयी Terminal खोल कर यही आदेश दोबारा चलायें।"
     else
         ruko "Python 3.10+ और git चाहिए। Ubuntu/Debian पर : sudo apt install python3 python3-venv git  — फिर यही आदेश दोबारा चलायें।"
     fi

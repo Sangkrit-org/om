@@ -38,7 +38,7 @@
 
 3. पूछे जाने पर `h` (हाँ) लिखें। अन्त में लिखें : `om`
 
-**Mac पर पहले :** [ollama.com/download](https://ollama.com/download) से Ollama इंस्टॉल करके एक बार खोल लें; Python और git न हों, तो Terminal में `xcode-select --install`।
+**Mac पर पहले :** [ollama.com/download](https://ollama.com/download) से Ollama इंस्टॉल करके एक बार खोल लें; Python 3.10 या नया न हो, तो [python.org/downloads](https://www.python.org/downloads/) से; git न हो, तो Terminal में `xcode-select --install` (इससे मिलने वाला Python प्रायः पुराना होता है)।
 **Ubuntu/Debian पर पहले :** `sudo apt install python3 python3-venv git`। Ollama न हो, तो आदेश उसकी आधिकारिक स्थापना आपकी अनुमति से चलाता है (sudo पासवर्ड माँगेगा)।
 
 ## पहली बातचीत
